@@ -1,6 +1,9 @@
 package com.bobocode.basics;
 
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * {@link HeterogeneousMaxHolder} is a multi-type container that holds maximum values per each type. It's kind of a
@@ -15,7 +18,7 @@ import java.util.Map;
  * @author Taras Boychuk
  */
 public class HeterogeneousMaxHolder {
-
+    private final Map<Class<?>, Object> storage = new HashMap<>();
     /**
      * A method put stores a provided value by its type, if the value is greater than the current maximum. In other words, the logic
      * of this method makes sure that only max value is stored and everything else is ignored.
@@ -31,7 +34,19 @@ public class HeterogeneousMaxHolder {
      * @return a smaller value among the provided value and the current maximum
      */
     // todo: implement a method according to javadoc
+    public <T extends Comparable<? super T>> T put(Class<T> key, T value) {
+        Objects.requireNonNull(key);
+        Objects.requireNonNull(value);
 
+        T currentMax = key.cast(storage.get(key));
+
+        if (currentMax == null || value.compareTo(currentMax) > 0) {
+            storage.put(key, value);
+            return currentMax; // smaller (old one)
+        }
+
+        return value; // provided one is smaller
+    }
     /**
      * An overloaded method put implements the same logic using a custom comparator. A given comparator is wrapped with
      * a null-safe comparator, considering null smaller than any non-null object.
@@ -45,7 +60,23 @@ public class HeterogeneousMaxHolder {
      * @return a smaller value among the provided value and the current maximum
      */
     // todo: implement a method according to javadoc
+    public <T> T put(Class<T> key, T value, Comparator<? super T> comparator) {
+        Objects.requireNonNull(key);
+        Objects.requireNonNull(value);
+        Objects.requireNonNull(comparator);
 
+        Comparator<T> nullSafeComparator =
+                Comparator.nullsFirst(comparator);
+
+        T currentMax = key.cast(storage.get(key));
+
+        if (nullSafeComparator.compare(currentMax, value) < 0) {
+            storage.put(key, value);
+            return currentMax;
+        }
+
+        return value;
+    }
     /**
      * A method getMax returns a max value by the given type. If no value is stored by this type, then it returns null.
      *
@@ -54,4 +85,8 @@ public class HeterogeneousMaxHolder {
      * @return current max value or null
      */
     // todo: implement a method according to javadoc
+    public <T> T getMax(Class<T> key) {
+        Objects.requireNonNull(key);
+        return key.cast(storage.get(key));
+    }
 }

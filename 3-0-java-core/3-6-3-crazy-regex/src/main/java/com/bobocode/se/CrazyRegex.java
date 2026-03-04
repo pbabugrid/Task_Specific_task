@@ -21,7 +21,7 @@ public class CrazyRegex {
      * @return a pattern that looks for the word "Curiosity"
      */
     public Pattern findSpecificWord() {
-        throw new ExerciseNotCompletedException();
+       return Pattern.compile("//bCuriosity//b");
     }
 
     /**
@@ -30,7 +30,7 @@ public class CrazyRegex {
      * @return a pattern that looks for the first word in text
      */
     public Pattern findFirstWord() {
-        throw new ExerciseNotCompletedException();
+        return Pattern.compile("^\\b\\w+\\b");
     }
 
     /**
@@ -39,7 +39,8 @@ public class CrazyRegex {
      * @return a pattern that looks for the last word in text
      */
     public Pattern findLastWord() {
-        throw new ExerciseNotCompletedException();
+        //throw new ExerciseNotCompletedException();
+        return Pattern.compile("\\b\\w+\\b$");
     }
 
     /**
@@ -50,7 +51,8 @@ public class CrazyRegex {
      * @return a pattern that looks for numbers
      */
     public Pattern findAllNumbers() {
-        throw new ExerciseNotCompletedException();
+       // throw new ExerciseNotCompletedException();
+        return Pattern.compile("\\d+");
     }
 
     /**
@@ -59,7 +61,8 @@ public class CrazyRegex {
      * @return a pattern that looks for dates
      */
     public Pattern findDates() {
-        throw new ExerciseNotCompletedException();
+       // throw new ExerciseNotCompletedException();
+        return Pattern.compile("\\d{4}[-]\\d{2}[-]\\d{2}");
     }
 
     /**
@@ -69,7 +72,9 @@ public class CrazyRegex {
      * @return a pattern that looks for different variations of word "color"
      */
     public Pattern findDifferentSpellingsOfColor() {
-        throw new ExerciseNotCompletedException();
+        //throw new ExerciseNotCompletedException();
+        return  Pattern.compile("\\bcolou?rs?\\b");
+
     }
 
     /**
